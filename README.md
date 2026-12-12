@@ -34,8 +34,11 @@ Main workspaces:
 The active UI is the Next.js app in `apps/web`:
 
 ```bash
+# From the repository root, build the local Swarm packages first.
+(cd packages/swarm-verified-fetch && sfw pnpm install --frozen-lockfile && pnpm build)
+(cd packages/swarm-kv && sfw pnpm install --frozen-lockfile && pnpm build)
 cd apps/web
-pnpm install
+sfw pnpm install --frozen-lockfile
 pnpm dev
 ```
 

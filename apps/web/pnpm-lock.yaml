@@ -29,15 +29,21 @@ importers:
       '@metamask/connect-evm':
         specifier: ^1.2.0
         version: 1.2.0(@babel/runtime@7.29.2)(typescript@6.0.3)
+      '@noble/curves':
+        specifier: 2.2.0
+        version: 2.2.0
+      '@noble/hashes':
+        specifier: 2.2.0
+        version: 2.2.0
       '@tanstack/react-query':
         specifier: ^5.100.9
         version: 5.100.9(react@19.2.6)
       '@truth-market/swarm-kv':
-        specifier: 0.1.0-alpha.0
-        version: 0.1.0-alpha.0
+        specifier: link:../../packages/swarm-kv
+        version: link:../../packages/swarm-kv
       '@truth-market/swarm-verified-fetch':
-        specifier: 0.1.0-alpha.0
-        version: 0.1.0-alpha.0
+        specifier: link:../../packages/swarm-verified-fetch
+        version: link:../../packages/swarm-verified-fetch
       '@walletconnect/ethereum-provider':
         specifier: ^2.23.9
         version: 2.23.9(@types/react@19.2.14)(immer@9.0.21)(react@19.2.6)(typescript@6.0.3)(use-sync-external-store@1.4.0(react@19.2.6))(zod@4.6.7)
@@ -983,14 +989,6 @@ packages:
     resolution: {integrity: sha512-Oa44XkaI3kCNN6ME0KByU3xT3SEUNOMfZpHxL6+wFoTm+OeUFYHKdeYVe0aOXlRDm/f15sgLwEt2HDorIdW8+A==}
     peerDependencies:
       react: ^18 || ^19
-
-  '@truth-market/swarm-kv@0.1.0-alpha.0':
-    resolution: {integrity: sha512-WCWFspsgClD+Kd2xTT19+j0TH4Uq4H4aOzRLJxuwbY7dqfEGfQFqPJ591hYhOuvk8vG06CTiu+Z7nH4c0AJyNQ==}
-    engines: {node: '>=20'}
-
-  '@truth-market/swarm-verified-fetch@0.1.0-alpha.0':
-    resolution: {integrity: sha512-ugUeBKaIVi0ANZy6q17sl/J2nCRkWvX2icJL33pEHaUp1gwPWSMafNgIfwXTRAseky5D5afdADr9IwP7A3Svuw==}
-    engines: {node: '>=20'}
 
   '@types/bn.js@5.2.0':
     resolution: {integrity: sha512-DLbJ1BPqxvQhIGbeu8VbUC1DiAiahHtAYvA0ZEAa4P31F7IaArc8z3C3BRQdWX4mtLQuABG4yzp76ZrS02Ui1Q==}
@@ -3509,15 +3507,6 @@ snapshots:
     dependencies:
       '@tanstack/query-core': 5.100.9
       react: 19.2.6
-
-  '@truth-market/swarm-kv@0.1.0-alpha.0':
-    dependencies:
-      '@truth-market/swarm-verified-fetch': 0.1.0-alpha.0
-
-  '@truth-market/swarm-verified-fetch@0.1.0-alpha.0':
-    dependencies:
-      '@noble/curves': 2.2.0
-      '@noble/hashes': 2.2.0
 
   '@types/bn.js@5.2.0':
     dependencies:
