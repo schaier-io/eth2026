@@ -2,16 +2,9 @@
 
 This repository is meant to be usable by teammates running Codex, Claude, or another coding agent without the local design skills installed on this machine.
 
-## First Files To Read
+## Context by task
 
-Before making product or architecture changes, read these files in order:
-
-1. [CONTEXT.md](./CONTEXT.md) — project language and domain model.
-2. [docs/INDEX.md](./docs/INDEX.md) — documentation map.
-3. [docs/adr/](./docs/adr/) — accepted architecture and product decisions.
-4. [tasks.md](./tasks.md) — staged execution plan.
-5. [docs/random-jury-belief-resolution-prd.md](./docs/random-jury-belief-resolution-prd.md) — PRD.
-6. [docs/architecture-review.md](./docs/architecture-review.md) — current code/PRD gap analysis.
+Use [CONTEXT.md](./CONTEXT.md) for product language and [the docs index](./docs/INDEX.md) to locate relevant [decisions](./docs/adr/). For product behavior, consult the [PRD](./docs/random-jury-belief-resolution-prd.md). For sequencing or architecture gaps, check [tasks](./tasks.md) or the [architecture review](./docs/architecture-review.md) against the current implementation.
 
 ## Current Product Frame
 
@@ -56,17 +49,6 @@ If an agent does have similar skills available, it may use them, but repo files 
 - Do not reintroduce oracle/fact-checker framing into product docs or code comments.
 - Update ADRs when a decision is hard to reverse, surprising without context, and based on a real trade-off.
 
-## Current Code Status
+## Contract behavior
 
-The Solidity contract is aligned with the current PRD model:
-
-- normal losing/non-reveal risk is fixed at 20% of stake (`RISK_PERCENT`);
-- commitment hash binds vote, nonce, voter address, chain id, and contract address;
-- partial slashing on losing voters and non-revealing non-jurors (1× risked stake);
-- count-based jury outcome (each selected juror = 1 vote, [ADR 0006](./docs/adr/0006-count-based-jury-voting.md));
-- selected jurors who fail to reveal forfeit their full stake (~5× the normal slash);
-- risked-stake-weighted reward distribution to winning revealers;
-- treasury fee on Yes/No → `treasuryAccrued`; Invalid-path juror penalty → `creatorAccrued`; both pull-pattern;
-- on-chain claim metadata (name, description, ≤5 tags) stored at deployment;
-- nonce-leak revocation (`revokeStake`) callable in voting phase only — see [ADR 0007](./docs/adr/0007-nonce-leak-revocation.md);
-- no fact-checker/oracle wording in contract or events.
+Check [TruthMarket.sol](./contracts/src/TruthMarket.sol) and [contract tests](./contracts/test/) for current stake, reveal, settlement and fee behavior. For the rationale behind jury counting and nonce revocation, see [ADR 0006](./docs/adr/0006-count-based-jury-voting.md) and [ADR 0007](./docs/adr/0007-nonce-leak-revocation.md).
